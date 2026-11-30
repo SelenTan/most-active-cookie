@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+import csv
+import argparse
+from datetime import date, datetime, timezone
+
+parser=argparse.ArgumentParser()
+cookies = []
+counts = {}
+
+def parse_arguments():
+    parser.add_argument("filename")
+    parser.add_argument("-d","--date",type=date.fromisoformat,required = True)
+
+def count_cookies(filename, target_date):
+    with open(filename) as file:
+        reader=csv.DictReader(file)
+        for row in reader:
+            cookies.append(row)
+
+    for row in cookies:
+            timestamp = row['timestamp']
+            cookie=row['cookie']
+            dt=datetime.fromisoformat(timestamp)
+            day=dt.astimezone(timezone.utc).date()
+            if day == target_date:
+                counts[cookie] = counts.get(cookie, 0) + 1
+    return counts
+
+def find_most_active(counts):
+    if len(counts)==0:
+        return []
+    maximum = max(counts.values())
+    for cookie, count in counts.items():
+        if count == maximum:
+            print(cookie)
+
+def main():
+    parse_arguments()
+    arg=parser.parse_args()
+    counts=count_cookies(arg.filename, arg.date)
+    find_most_active(counts)
+    
+if __name__ == "__main__":
+    main()
