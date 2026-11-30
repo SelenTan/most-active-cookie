@@ -5,10 +5,12 @@ A small Python command-line program that reads a cookie log CSV and prints the c
 ## Usage
 
 ```bash
+git clone https://github.com/SelenTan/most-active-cookie.git
+cd most-active-cookie
 python3 ./most_active_cookie cookie_log.csv -d 2018-12-09
 ```
 
-The date must use `YYYY-MM-DD` format. The program uses only the Python standard library.
+Replace the example date with a date in `YYYY-MM-DD` format. The program uses only the Python standard library.
 
 ## Example output
 
